@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Lucky Match Tracker</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+.container {
+  max-width: 550px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 20px 5px;
+}
+
+header h1 {
+  color: #ff9f1c;
+  margin-bottom: 5px;
+}
+
+header p { color: #b8c2d1; }
+
+.card {
+  background: #1d293b;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #dce5f1;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #46536a;
+  border-radius: 8px;
+  background: #101827;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.save {
+  width: 100%;
+  margin-top: 18px;
+  background: #ff9f1c;
+  color: #101827;
+}
+
+.match {
+  background: #26364d;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.teams {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffb13b;
+}
+
+.score {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.small {
+  color: #b8c2d1;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.edit {
+  background: #2878d0;
+  color: white;
+  flex: 1;
+}
+
+.delete {
+  background: #c0392b;
+  color: white;
+}
+
+h2 { color: #ffb13b; }
+
+.empty {
+  text-align: center;
+  color: #aab5c5;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <h1>⚽ LUCKY MATCH TRACKER</h1>
+  <p>WIN • GROW • TOGETHER</p>
+</header>
+
+<div class="card">
+  <h2 id="formTitle">Add New Match</h2>
+
+  <input type="hidden" id="editId">
+
+  <label>Home Team</label>
+  <input id="home" placeholder="Enter home team">
+
+  <label>Away Team</label>
+  <input id="away" placeholder="Enter away team">
+
+  <label>Match Date</label>
+  <input type="date" id="date">
+
+  <label>Home Team Score</label>
+  <input type="number" id="homeScore" min="0" placeholder="Not yet played">
+
+  <label>Away Team Score</label>
+  <input type="number" id="awayScore" min="0" placeholder="Not yet played">
+
+  <button class="save" onclick="saveMatch()">
+    SAVE MATCH
+  </button>
+</div>
+
+<div class="card">
+  <h2>Saved Matches</h2>
+  <div id="matches"></div>
+</div>
+
+</div>
+
+<script>
+let matches = JSON.parse(
+  localStorage.getItem("luckyMatches") || "[]"
+);
+
+function saveData() {
+  localStorage.setItem(
+    "luckyMatches",
+    JSON.stringify(matches)
+  );
+}
+
+function saveMatch() {
+  const home = document.getElementById("home").value.trim();
+  const away = document.getElementById("away").value.trim();
+  const date = document.getElementById("date").value;
+  const hs = document.getElementById("homeScore").value;
+  const as = document.getElementById("awayScore").value;
+  const editId = document.getElementById("editId").value;
+
+  if (!home || !away || !date) {
+    alert("Please enter both teams and the match date.");
+    return;
+  }
+
+  if ((hs === "") !== (as === "")) {
+    alert("Enter both scores, or leave both empty.");
+    return;
+  }
+
+  const match = {
+    id: editId ? Number(editId) : Date.now(),
+    home,
+    away,
+    date,
+    homeScore: hs === "" ? null : Number(hs),
+    awayScore: as === "" ? null : Number(as)
+  };
+
+  if (editId) {
+    matches = matches.map(m =>
+      m.id === Number(editId) ? match : m
+    );
+  } else {
+    matches.unshift(match);
+  }
+
+  saveData();
+  clearForm();
+  displayMatches();
+  alert("Match saved successfully!");
+}
+
+function clearForm() {
+  ["home", "away", "date", "homeScore",
+   "awayScore", "editId"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  document.getElementById("formTitle").textContent =
+    "Add New Match";
+}
+
+function editMatch(id) {
+  const m = matches.find(x => x.id === id);
+  if (!m) return;
+
+  document.getElementById("home").value = m.home;
+  document.getElementById("away").value = m.away;
+  document.getElementById("date").value = m.date;
+  document.getElementById("homeScore").value =
+    m.homeScore ?? "";
+  document.getElementById("awayScore").value =
+    m.awayScore ?? "";
+  document.getElementById("editId").value = m.id;
+
+  document.getElementById("formTitle").textContent =
+    "Update Match";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function deleteMatch(id) {
+  if (!confirm("Delete this match?")) return;
+
+  matches = matches.filter(m => m.id !== id);
+  saveData();
+  displayMatches();
+}
+
+function displayMatches() {
+  const area = document.getElementById("matches");
+
+  if (matches.length === 0) {
+    area.innerHTML =
+      '<div class="empty">No matches saved yet.</div>';
+    return;
+  }
+
+  area.innerHTML = "";
+
+  matches.forEach(m => {
+    const result = m.homeScore === null
+      ? "Upcoming"
+      : m.homeScore > m.awayScore
+        ? "Home Win"
+        : m.homeScore < m.awayScore
+          ? "Away Win"
+          : "Draw";
+
+    const div = document.createElement("div");
+    div.className = "match";
+
+    const teams = document.createElement("div");
+    teams.className = "teams";
+    teams.textContent = m.home + " vs " + m.away;
+
+    const date = document.createElement("div");
+    date.className = "small";
+    date.textContent = "Date: " + m.date;
+
+    const score = document.createElement("div");
+    score.className = "score";
+    score.textContent = m.homeScore === null
+      ? "VS"
+      : m.homeScore + " - " + m.awayScore;
+
+    const status = document.createElement("div");
+    status.textContent = "Result: " + result;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "edit";
+    edit.textContent = "EDIT";
+    edit.onclick = () => editMatch(m.id);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "DELETE";
+    del.onclick = () => deleteMatch(m.id);
+
+    actions.append(edit, del);
+    div.append(teams, date, score, status, actions);
+    area.appendChild(div);
+  });
+}
+
+displayMatches();
+</script>
+
+</body>
+</html>
