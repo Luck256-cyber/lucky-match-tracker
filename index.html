@@ -1,226 +1,180 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071b36">
+<meta name="theme-color" content="#071b45">
 <title>Lucky Football Tracker</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#071b36;
- color:white;
- padding:15px;
-}
-header{
- text-align:center;
- padding:20px 5px;
- background:#102c50;
- border-radius:15px;
- border-bottom:4px solid #ff9800;
-}
-header h1{color:#ff9800;margin:5px}
-header p{margin:8px;color:#ddd}
-.card{
- background:#102c50;
- padding:17px;
- margin-top:18px;
- border-radius:14px;
-}
-h2{color:#ff9800;font-size:19px}
-input,button{
- width:100%;
- padding:13px;
- margin:7px 0;
- border-radius:8px;
- border:none;
- font-size:15px;
-}
-input{background:white;color:#111}
-button{
- background:#ff9800;
- color:#071b36;
- font-weight:bold;
- cursor:pointer;
-}
-button.delete{background:#d93636;color:white}
-button.result{background:#168c65;color:white}
-.match{
- background:#183b62;
- padding:14px;
- margin:12px 0;
- border-radius:12px;
- border-left:4px solid #ff9800;
-}
-.teams{
- font-size:17px;
- font-weight:bold;
- margin:8px 0;
-}
-.pending{color:#ffbd36}
-.won{color:#43e69b}
-.lost{color:#ff7777}
-.small{font-size:13px;color:#ddd}
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:8px;
- text-align:center;
-}
-.stat{
- background:#183b62;
- padding:12px 4px;
- border-radius:8px;
-}
-.stat strong{display:block;color:#ff9800;font-size:22px}
+body{margin:0;background:#07152f;color:white;
+font-family:Arial,sans-serif;padding:18px}
+header{text-align:center;padding:20px 5px}
+.logo{font-size:45px}
+h1{color:#ffb52e;margin:8px 0}
+.subtitle{color:#d5e4ff}
+.card{background:#102950;padding:18px;border-radius:14px;
+margin:15px 0;border:1px solid #28436a}
+h2{color:#ffb52e;margin-top:0}
+label{display:block;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border-radius:8px;
+border:1px solid #6680a5;background:#f5f7fb;
+font-size:16px;color:#14213a}
+button{padding:13px;border:0;border-radius:8px;
+font-weight:bold;font-size:15px;cursor:pointer}
+.save{background:#ffb52e;color:#07152f;width:100%;margin-top:18px}
+.delete{background:#a83232;color:white;margin-top:10px}
+.match{border-bottom:1px solid #466080;padding:14px 0}
+.match strong{color:#ffca53}
+.small{color:#b9c9df;font-size:13px}
+footer{text-align:center;color:#b9c9df;padding:20px}
 </style>
 </head>
-
 <body>
 
 <header>
-<h1>👑 LUCKY FOOTBALL</h1>
-<h2>TRACKER</h2>
-<p>WIN • GROW • TOGETHER</p>
-<p>Analysis • Form • Value</p>
+<div class="logo">👑⚽</div>
+<h1>LUCKY FOOTBALL TRACKER</h1>
+<p class="subtitle">WIN • GROW • TOGETHER</p>
 </header>
 
 <div class="card">
 <h2>➕ ADD NEW MATCH</h2>
 
-<input id="home" placeholder="Home Team">
-<input id="away" placeholder="Away Team">
-<input id="odds" type="number" step="0.01" placeholder="Match Odds">
-<input id="date" type="date">
+<form id="matchForm">
 
-<button onclick="addMatch()">SAVE MATCH</button>
+<label>Home Team</label>
+<input id="home" required placeholder="Enter home team">
+
+<label>Away Team</label>
+<input id="away" required placeholder="Enter away team">
+
+<label>Match Date</label>
+<input id="date" type="date" required>
+
+<label>Prediction</label>
+<select id="prediction" required>
+<option value="">Select prediction</option>
+<option>Home Win (1)</option>
+<option>Draw (X)</option>
+<option>Away Win (2)</option>
+<option>Over 1.5 Goals</option>
+<option>Over 2.5 Goals</option>
+<option>Under 2.5 Goals</option>
+<option>Both Teams to Score</option>
+<option>Home Win / Draw (1X)</option>
+<option>Away Win / Draw (X2)</option>
+<option>HT/FT 1/1</option>
+<option>HT/FT 1/X</option>
+<option>HT/FT X/2</option>
+<option>Other</option>
+</select>
+
+<label>Odds (optional)</label>
+<input id="odds" type="number" step="0.01"
+min="1" placeholder="Enter odds">
+
+<label>Match Result (update later)</label>
+<input id="result" placeholder="e.g. 2 - 1">
+
+<label>Match Status</label>
+<select id="status">
+<option>Pending</option>
+<option>Won</option>
+<option>Lost</option>
+<option>Void</option>
+</select>
+
+<button class="save" type="submit">SAVE MATCH</button>
+</form>
 </div>
 
 <div class="card">
-<h2>📊 MATCH STATISTICS</h2>
-<div class="stats">
-<div class="stat"><strong id="total">0</strong>Total</div>
-<div class="stat"><strong id="won">0</strong>Won</div>
-<div class="stat"><strong id="lost">0</strong>Lost</div>
-</div>
-</div>
-
-<div class="card">
-<h2>⚽ SAVED MATCHES</h2>
+<h2>📋 SAVED MATCHES</h2>
+<p class="small">Your recorded matches appear below.</p>
 <div id="matches"></div>
 </div>
 
+<footer>
+<strong>LUCKY FOOTBALL TRACKER</strong>
+<p>Analysis • Form • Value</p>
+<p>Play Smart – Bet with Confidence!</p>
+</footer>
+
 <script>
-let games = JSON.parse(localStorage.getItem("luckyGames") || "[]");
+const form=document.getElementById("matchForm");
+const list=document.getElementById("matches");
+let matches=JSON.parse(localStorage.getItem("luckyMatches")||"[]");
 
 function save(){
- localStorage.setItem("luckyGames",JSON.stringify(games));
- display();
+localStorage.setItem("luckyMatches",JSON.stringify(matches));
 }
 
-function addMatch(){
- const home=document.getElementById("home").value.trim();
- const away=document.getElementById("away").value.trim();
- const odds=parseFloat(document.getElementById("odds").value);
- const date=document.getElementById("date").value;
-
- if(!home || !away || !odds || odds<=1 || !date){
-  alert("Please enter all match details correctly.");
-  return;
- }
-
- games.unshift({
-  id:Date.now(),
-  home,away,odds,date,
-  result:"Pending",
-  score:""
- });
-
- document.getElementById("home").value="";
- document.getElementById("away").value="";
- document.getElementById("odds").value="";
- document.getElementById("date").value="";
-
- save();
+function render(){
+list.innerHTML="";
+if(matches.length===0){
+list.innerHTML="<p>No matches saved yet.</p>";
+return;
+}
+matches.forEach((m,i)=>{
+const div=document.createElement("div");
+div.className="match";
+const title=document.createElement("strong");
+title.textContent=m.home+" vs "+m.away;
+div.appendChild(title);
+const details=document.createElement("p");
+details.textContent="Date: "+m.date+
+" | Prediction: "+m.prediction+
+" | Odds: "+(m.odds||"Not entered")+
+" | Result: "+(m.result||"Pending")+
+" | Status: "+m.status;
+div.appendChild(details);
+const edit=document.createElement("button");
+edit.textContent="UPDATE RESULT";
+edit.onclick=()=>{
+let result=prompt("Enter final score:",m.result);
+if(result===null)return;
+m.result=result;
+let status=prompt("Enter status: Pending, Won, Lost or Void",m.status);
+if(status!==null && ["Pending","Won","Lost","Void"].includes(status))
+m.status=status;
+save();render();
+};
+div.appendChild(edit);
+const del=document.createElement("button");
+del.textContent="DELETE";
+del.className="delete";
+del.style.marginLeft="8px";
+del.onclick=()=>{
+if(confirm("Delete this match?")){
+matches.splice(i,1);save();render();
+}
+};
+div.appendChild(del);
+list.appendChild(div);
+});
 }
 
-function updateResult(id){
- const game=games.find(g=>g.id===id);
- const score=prompt("Enter final score (e.g. 2-1):");
- if(score===null || !score.trim()) return;
+form.addEventListener("submit",function(e){
+e.preventDefault();
+matches.unshift({
+home:document.getElementById("home").value.trim(),
+away:document.getElementById("away").value.trim(),
+date:document.getElementById("date").value,
+prediction:document.getElementById("prediction").value,
+odds:document.getElementById("odds").value,
+result:document.getElementById("result").value.trim(),
+status:document.getElementById("status").value
+});
+save();
+render();
+form.reset();
+alert("Match saved successfully!");
+});
 
- game.score=score.trim();
-
- const result=prompt("Enter result: WON, LOST or PENDING");
- if(result===null) return;
-
- const choice=result.trim().toLowerCase();
- if(!["won","lost","pending"].includes(choice)){
-  alert("Enter WON, LOST or PENDING.");
-  return;
- }
-
- game.result=choice.charAt(0).toUpperCase()+choice.slice(1);
- save();
-}
-
-function deleteMatch(id){
- if(confirm("Delete this match permanently?")){
-  games=games.filter(g=>g.id!==id);
-  save();
- }
-}
-
-function display(){
- const container=document.getElementById("matches");
- container.innerHTML="";
-
- games.forEach(g=>{
-  const item=document.createElement("div");
-  item.className="match";
-
-  const teams=document.createElement("div");
-  teams.className="teams";
-  teams.textContent=g.home+" vs "+g.away;
-
-  const details=document.createElement("p");
-  details.textContent="Date: "+g.date+" | Odds: "+g.odds;
-
-  const score=document.createElement("p");
-  score.textContent="Score: "+(g.score||"Not updated");
-
-  const status=document.createElement("p");
-  status.className=g.result.toLowerCase();
-  status.textContent="Status: "+g.result;
-
-  const update=document.createElement("button");
-  update.className="result";
-  update.textContent="UPDATE RESULT";
-  update.onclick=()=>updateResult(g.id);
-
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="DELETE MATCH";
-  del.onclick=()=>deleteMatch(g.id);
-
-  item.append(teams,details,score,status,update,del);
-  container.appendChild(item);
- });
-
- document.getElementById("total").textContent=games.length;
- document.getElementById("won").textContent=games.filter(g=>g.result==="Won").length;
- document.getElementById("lost").textContent=games.filter(g=>g.result==="Lost").length;
-
- if(games.length===0){
-  container.textContent="No matches saved yet. Add your first match above.";
- }
-}
-
-display();
+render();
 </script>
 </body>
 </html>
