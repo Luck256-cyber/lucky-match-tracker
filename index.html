@@ -1,100 +1,76 @@
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucky Football Tracker</title>
+<meta name="theme-color" content="#111111">
+<title>Lucky Football Tracker V2</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#101010;
- color:white;
+ margin:0;background:#101010;color:white;
  font-family:Arial,sans-serif;
 }
 header{
- background:#191919;
- padding:24px 16px;
- text-align:center;
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(135deg,#111,#292018);
  border-bottom:3px solid #ff7900;
 }
-.logo{font-size:35px}
-h1{color:#ff7900;margin:8px 0}
-header p{color:#ddd;margin:5px}
+.logo{font-size:38px}
+h1{color:#ff7900;font-size:23px;margin:8px}
+header p{margin:5px;color:#ddd}
 nav{
- display:flex;
- justify-content:space-around;
- background:#242424;
- padding:14px 3px;
- position:sticky;
- top:0;
- z-index:2;
+ display:flex;justify-content:space-around;
+ background:#242424;padding:14px 2px;
+ position:sticky;top:0;z-index:5;
 }
 nav button{
- background:none;
- color:white;
- border:0;
- font-size:12px;
- cursor:pointer;
+ background:none;border:0;color:white;
+ font-size:12px;cursor:pointer;
 }
-main{padding:16px;max-width:650px;margin:auto}
+main{max-width:650px;margin:auto;padding:15px}
 h2{color:#ff7900}
 .card{
- background:#202020;
- border:1px solid #393939;
- border-radius:13px;
- padding:17px;
- margin:15px 0;
+ background:#202020;border:1px solid #414141;
+ border-radius:13px;padding:16px;margin:15px 0;
 }
 .match{
- text-align:center;
- font-size:23px;
- font-weight:bold;
- margin:18px 0;
+ text-align:center;font-size:22px;
+ font-weight:bold;margin:20px 0;
+ line-height:1.7;
 }
 .orange{color:#ff7900}
-input,select{
- width:100%;
- padding:13px;
- margin:7px 0 13px;
- border-radius:7px;
- border:1px solid #555;
- background:#303030;
- color:white;
+input,select,textarea{
+ width:100%;padding:13px;margin:7px 0 14px;
+ background:#303030;color:white;
+ border:1px solid #555;border-radius:7px;
  font-size:15px;
 }
-label{color:#ddd;font-size:14px}
+label{font-size:14px;color:#ddd}
 .action{
- background:#ff7900;
- color:#111;
- border:0;
- padding:13px;
- border-radius:7px;
- width:100%;
- font-weight:bold;
- margin-top:8px;
- cursor:pointer;
+ width:100%;padding:13px;margin-top:8px;
+ background:#ff7900;color:#111;
+ border:0;border-radius:7px;
+ font-weight:bold;cursor:pointer;
 }
-.secondary{
- background:#444;
- color:white;
-}
+.secondary{background:#444;color:white}
 .danger{background:#a83232;color:white}
 .tab{display:none}
 .tab.active{display:block}
 .stat{
- display:flex;
- justify-content:space-between;
- padding:12px;
- border-bottom:1px solid #444;
+ display:flex;justify-content:space-between;
+ padding:13px;border-bottom:1px solid #444;
 }
-.badge{color:#ff9a38;font-weight:bold}
 small{color:#bbb}
-footer{text-align:center;color:#999;padding:25px}
+.tag{
+ display:inline-block;padding:6px 10px;
+ background:#393027;color:#ff9a38;
+ border-radius:20px;font-size:12px;
+}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 
@@ -104,7 +80,7 @@ footer{text-align:center;color:#999;padding:25px}
  <div class="logo">👑⚽</div>
  <h1>LUCKY FOOTBALL TRACKER</h1>
  <p>WIN • GROW • TOGETHER</p>
- <p class="orange">GAMES UPDATED DAILY</p>
+ <p class="orange">DAILY FOOTBALL ANALYSIS</p>
 </header>
 
 <nav>
@@ -117,80 +93,94 @@ footer{text-align:center;color:#999;padding:25px}
 <main>
 
 <section id="home" class="tab active">
- <h2>🔥 TODAY'S GAME</h2>
- <div class="card" id="todayCard">
-  <p>No game has been added yet.</p>
- </div>
 
- <div class="card">
-  <h2>➕ ADD / UPDATE GAME</h2>
-  <form id="gameForm">
-   <label>Match date</label>
-   <input type="date" id="date" required>
+<h2>🔥 TODAY'S GAME</h2>
+<div class="card" id="todayCard"></div>
 
-   <label>League</label>
-   <input id="league" placeholder="Enter league" required>
+<div class="card">
+<h2>➕ ADD / EDIT DAILY GAME</h2>
 
-   <label>Home team</label>
-   <input id="homeTeam" placeholder="Home team" required>
+<form id="gameForm">
 
-   <label>Away team</label>
-   <input id="awayTeam" placeholder="Away team" required>
+<label>Match date</label>
+<input type="date" id="date" required>
 
-   <label>Prediction</label>
-   <select id="prediction">
-    <option value="Home Win">Home Win</option>
-    <option value="Draw">Draw</option>
-    <option value="Away Win">Away Win</option>
-   </select>
+<label>League / Competition</label>
+<input id="league" placeholder="Enter league" required>
 
-   <button class="action" type="submit">SAVE DAILY GAME</button>
-  </form>
- </div>
+<label>Home team</label>
+<input id="homeTeam" placeholder="Home team" required>
 
- <div class="card" id="resultEditor">
-  <h2>UPDATE MATCH RESULT</h2>
-  <label>Actual result</label>
-  <select id="actualResult">
-   <option value="">Select result</option>
-   <option value="Home Win">Home Win</option>
-   <option value="Draw">Draw</option>
-   <option value="Away Win">Away Win</option>
-  </select>
-  <button class="action" onclick="saveResult()">SAVE RESULT</button>
- </div>
+<label>Away team</label>
+<input id="awayTeam" placeholder="Away team" required>
+
+<label>Match analysis</label>
+<textarea id="analysis" rows="3"
+placeholder="Enter your football analysis"></textarea>
+
+<label>Predicted home goals</label>
+<input type="number" id="predHome" min="0" max="30" required>
+
+<label>Predicted away goals</label>
+<input type="number" id="predAway" min="0" max="30" required>
+
+<button class="action" type="submit">SAVE DAILY GAME</button>
+</form>
+</div>
+
+<div class="card" id="resultEditor">
+<h2>📝 UPDATE ACTUAL SCORE</h2>
+
+<label>Actual home goals</label>
+<input type="number" id="actualHome" min="0" max="30">
+
+<label>Actual away goals</label>
+<input type="number" id="actualAway" min="0" max="30">
+
+<button class="action" onclick="saveResult()">SAVE ACTUAL SCORE</button>
+</div>
+
 </section>
 
 <section id="history" class="tab">
- <h2>📚 PREVIOUS GAMES</h2>
- <div id="historyList"></div>
+<h2>📚 PREVIOUS GAMES</h2>
+<div id="historyList"></div>
 </section>
 
 <section id="stats" class="tab">
- <h2>📊 PERFORMANCE STATISTICS</h2>
- <div class="card">
-  <div class="stat"><span>Total games</span><b id="total">0</b></div>
-  <div class="stat"><span>Completed games</span><b id="completed">0</b></div>
-  <div class="stat"><span>Correct predictions</span><b id="correct">0</b></div>
-  <div class="stat"><span>Incorrect predictions</span><b id="incorrect">0</b></div>
-  <div class="stat"><span>Accuracy</span><b id="accuracy">0%</b></div>
- </div>
+<h2>📊 PERFORMANCE</h2>
+<div class="card">
+<div class="stat"><span>Total games</span><b id="total">0</b></div>
+<div class="stat"><span>Completed</span><b id="completed">0</b></div>
+<div class="stat"><span>Exact scores</span><b id="exact">0</b></div>
+<div class="stat"><span>Correct outcomes</span><b id="correct">0</b></div>
+<div class="stat"><span>Incorrect outcomes</span><b id="incorrect">0</b></div>
+<div class="stat"><span>Outcome accuracy</span><b id="accuracy">0%</b></div>
+</div>
 </section>
 
 <section id="settings" class="tab">
- <h2>⚙️ SETTINGS</h2>
- <div class="card">
-  <p>Lucky Football Tracker</p>
-  <p>Orange & Black Edition</p>
-  <p>One featured game per day.</p>
-  <button class="action secondary" onclick="exportData()">BACKUP MATCH RECORDS</button>
-  <p><small>Keep your downloaded backup file safe.</small></p>
- </div>
+<h2>⚙️ SETTINGS & BACKUP</h2>
+<div class="card">
+<p>LUCKY FOOTBALL TRACKER V2</p>
+<p class="orange">ORANGE & BLACK EDITION</p>
+
+<button class="action" onclick="exportData()">DOWNLOAD BACKUP</button>
+
+<label>Restore a previous backup</label>
+<input type="file" id="restoreFile" accept=".json">
+
+<button class="action secondary" onclick="restoreData()">RESTORE BACKUP</button>
+
+<p><small>Always keep a backup of your match records.</small></p>
+</div>
 </section>
 
 <footer>
- Play Smart • Analyse Carefully • Track Results
+LUCKY FOOTBALL TRACKER<br>
+Play Smart • Analyse Carefully • Track Results
 </footer>
+
 </main>
 
 <script>
@@ -206,87 +196,70 @@ try{
    data=parsed;
   }
  }
-}catch(e){}
+}catch(e){
+ alert("Saved data could not be read.");
+}
 
-function persist(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
+function outcome(home,away){
+ if(home>away)return "Home Win";
+ if(home<away)return "Away Win";
+ return "Draw";
+}
+
+function score(g,prefix){
+ const h=g[prefix+"Home"];
+ const a=g[prefix+"Away"];
+ return h===undefined||a===undefined?"Not recorded":h+" - "+a;
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
 }
 
 function showTab(id){
- document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab")
+ .forEach(x=>x.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  render();
 }
 
-function render(){
- const g=data.current;
- const card=document.getElementById("todayCard");
-
- if(!g){
-  card.innerHTML="<p>No game has been added yet.</p>";
- }else{
-  card.innerHTML=`
-   <p class="orange">${escapeHTML(g.league)} • ${escapeHTML(g.date)}</p>
-   <div class="match">${escapeHTML(g.home)}<br><span class="orange">VS</span><br>${escapeHTML(g.away)}</div>
-   <p>Prediction: <b class="orange">${escapeHTML(g.prediction)}</b></p>
-   <p>Status: <b>${g.result?escapeHTML(g.result):"Pending"}</b></p>
-   <button class="action secondary" onclick="editGame()">EDIT GAME</button>
-   <button class="action danger" onclick="archiveGame()">MOVE TO HISTORY</button>
-  `;
+function persist(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+ }catch(e){
+  alert("Storage is full. Please download a backup.");
  }
-
- document.getElementById("resultEditor").style.display=g?"block":"none";
- document.getElementById("actualResult").value=g?.result||"";
-
- document.getElementById("historyList").innerHTML=
- data.history.length?data.history.slice().reverse().map((x,i)=>`
-  <div class="card">
-   <small>${escapeHTML(x.date)} • ${escapeHTML(x.league)}</small>
-   <div class="match">${escapeHTML(x.home)}<br><span class="orange">VS</span><br>${escapeHTML(x.away)}</div>
-   <p>Prediction: ${escapeHTML(x.prediction)}</p>
-   <p>Result: <b class="orange">${escapeHTML(x.result||"Not recorded")}</b></p>
-   <p>${x.result?(x.result===x.prediction?"✅ Correct":"❌ Incorrect"):"Pending"}</p>
-   <button class="action danger" onclick="deleteHistory(${data.history.length-1-i})">DELETE RECORD</button>
-  </div>
- `).join(""):"<p>No previous games saved.</p>";
-
- const all=[...data.history,...(g?[g]:[])];
- const done=all.filter(x=>x.result);
- const wins=done.filter(x=>x.result===x.prediction).length;
-
- document.getElementById("total").textContent=all.length;
- document.getElementById("completed").textContent=done.length;
- document.getElementById("correct").textContent=wins;
- document.getElementById("incorrect").textContent=done.length-wins;
- document.getElementById("accuracy").textContent=
- done.length?Math.round(wins/done.length*100)+"%":"0%";
 }
 
-function escapeHTML(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-
-document.getElementById("gameForm").addEventListener("submit",e=>{
+document.getElementById("gameForm")
+.addEventListener("submit",function(e){
  e.preventDefault();
 
  const g={
-  date:document.getElementById("date").value,
-  league:document.getElementById("league").value.trim(),
-  home:document.getElementById("homeTeam").value.trim(),
-  away:document.getElementById("awayTeam").value.trim(),
-  prediction:document.getElementById("prediction").value,
-  result:""
+  id:Date.now(),
+  date:date.value,
+  league:league.value.trim(),
+  home:homeTeam.value.trim(),
+  away:awayTeam.value.trim(),
+  analysis:analysis.value.trim(),
+  predHome:Number(predHome.value),
+  predAway:Number(predAway.value)
  };
 
- if(!g.date||!g.league||!g.home||!g.away)return;
+ if(!g.home||!g.away||g.home===g.away){
+  alert("Please enter two different teams.");
+  return;
+ }
 
  if(data.current){
   const old=data.current;
   if(old.date===g.date && old.home===g.home && old.away===g.away){
-   g.result=old.result||"";
+   g.actualHome=old.actualHome;
+   g.actualAway=old.actualAway;
   }else{
    data.history.push(old);
   }
@@ -294,50 +267,171 @@ document.getElementById("gameForm").addEventListener("submit",e=>{
 
  data.current=g;
  persist();
- alert("Daily game saved successfully!");
+ this.reset();
+ alert("Daily game saved!");
 });
 
 function editGame(){
  const g=data.current;
  if(!g)return;
- ["date","league","homeTeam","awayTeam","prediction"].forEach((id,i)=>{
-  document.getElementById(id).value=
-  [g.date,g.league,g.home,g.away,g.prediction][i];
- });
+
+ date.value=g.date;
+ league.value=g.league;
+ homeTeam.value=g.home;
+ awayTeam.value=g.away;
+ analysis.value=g.analysis||"";
+ predHome.value=g.predHome??0;
+ predAway.value=g.predAway??0;
+
+ showTab("home");
  document.getElementById("gameForm").scrollIntoView();
 }
 
 function saveResult(){
- if(!data.current)return;
- const r=document.getElementById("actualResult").value;
- if(!r)return alert("Please select the actual result.");
- data.current.result=r;
+ const g=data.current;
+ if(!g)return;
+
+ const h=document.getElementById("actualHome").value;
+ const a=document.getElementById("actualAway").value;
+
+ if(h===""||a===""){
+  alert("Enter both actual scores.");
+  return;
+ }
+
+ g.actualHome=Number(h);
+ g.actualAway=Number(a);
  persist();
- alert("Match result updated!");
+ alert("Actual score saved successfully!");
 }
 
 function archiveGame(){
  if(!data.current)return;
  if(!confirm("Move this game to previous games?"))return;
+
  data.history.push(data.current);
  data.current=null;
  persist();
 }
 
+function isCompleted(g){
+ return g.actualHome!==undefined &&
+        g.actualAway!==undefined;
+}
+
+function gameCard(g,archived=false,index=-1){
+ const completed=isCompleted(g);
+ const predicted=outcome(g.predHome,g.predAway);
+ const actual=completed?
+ outcome(g.actualHome,g.actualAway):"Pending";
+ const exact=completed&&
+ g.predHome===g.actualHome&&
+ g.predAway===g.actualAway;
+
+ return `
+ <div class="card">
+ <small>${esc(g.date)} • ${esc(g.league)}</small>
+ <div class="match">
+ ${esc(g.home)}<br>
+ <span class="orange">VS</span><br>
+ ${esc(g.away)}
+ </div>
+ <p>Predicted score:
+ <b class="orange">${g.predHome} - ${g.predAway}</b></p>
+ <p>Predicted outcome: ${predicted}</p>
+ <p>Actual score: <b>${score(g,"actual")}</b></p>
+ <p>Status: <span class="tag">${actual}</span></p>
+ ${completed?`<p>${exact?"✅ Exact score prediction":"Score comparison recorded"}</p>`:""}
+ <p><small>${esc(g.analysis||"No analysis entered.")}</small></p>
+ ${!archived?`
+ <button class="action secondary" onclick="editGame()">EDIT GAME</button>
+ <button class="action danger" onclick="archiveGame()">MOVE TO HISTORY</button>
+ `:`
+ <button class="action danger" onclick="deleteHistory(${index})">DELETE RECORD</button>
+ `}
+ </div>`;
+}
+
 function deleteHistory(i){
- if(!confirm("Delete this match record permanently?"))return;
+ if(!confirm("Permanently delete this record?"))return;
  data.history.splice(i,1);
  persist();
 }
 
+function render(){
+ const card=document.getElementById("todayCard");
+
+ card.innerHTML=data.current?
+ gameCard(data.current):
+ "<p>No daily game added yet. Add your first game below.</p>";
+
+ document.getElementById("resultEditor").style.display=
+ data.current?"block":"none";
+
+ document.getElementById("historyList").innerHTML=
+ data.history.length?
+ data.history.slice().reverse()
+ .map((g,i)=>gameCard(g,true,data.history.length-1-i))
+ .join(""):"<p>No previous games yet.</p>";
+
+ const all=[...data.history,...(data.current?[data.current]:[])];
+ const done=all.filter(isCompleted);
+ const correct=done.filter(g=>
+ outcome(g.predHome,g.predAway)===
+ outcome(g.actualHome,g.actualAway)).length;
+
+ const exact=done.filter(g=>
+ g.predHome===g.actualHome&&
+ g.predAway===g.actualAway).length;
+
+ document.getElementById("total").textContent=all.length;
+ document.getElementById("completed").textContent=done.length;
+ document.getElementById("exact").textContent=exact;
+ document.getElementById("correct").textContent=correct;
+ document.getElementById("incorrect").textContent=done.length-correct;
+ document.getElementById("accuracy").textContent=
+ done.length?Math.round(correct/done.length*100)+"%":"0%";
+
+ if(data.current){
+  document.getElementById("actualHome").value=
+  data.current.actualHome??"";
+  document.getElementById("actualAway").value=
+  data.current.actualAway??"";
+ }
+}
+
 function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const blob=new Blob([JSON.stringify(data,null,2)],
+ {type:"application/json"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;
  a.download="lucky-football-backup.json";
  a.click();
- URL.revokeObjectURL(url);
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function restoreData(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("Select a backup file first.");
+
+ const reader=new FileReader();
+ reader.onload=function(){
+  try{
+   const restored=JSON.parse(reader.result);
+   if(!restored||!Array.isArray(restored.history))
+    throw new Error("Invalid backup");
+
+   if(!confirm("Replace current records with this backup?"))return;
+
+   data=restored;
+   persist();
+   alert("Backup restored!");
+  }catch(e){
+   alert("Invalid backup file.");
+  }
+ };
+ reader.readAsText(file);
 }
 
 render();
